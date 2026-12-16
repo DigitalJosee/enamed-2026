@@ -124,7 +124,7 @@
     return `<span class="cc cc-${c}${big ? ' lg' : ''}" title="Conceito Enamed ${c} (escala de 1 a 5)">${c}</span>`;
   };
   const conceitoLegend = () => `<div class="legend">${[1, 2, 3, 4, 5].map((k) => `<span><i style="background:var(--c${k});border:1px solid var(--line)"></i>Conceito ${k}: ${CONCEITO_FAIXA[k]} proficientes</span>`).join('')}</div>`;
-  const courseLink = (c) => `<a class="nm" href="#/curso/${esc(c.id)}">${esc(c.sigla || c.nome)}</a><span class="sub">${esc(c.sigla ? c.nome : '')}${c.sigla ? ' · ' : ''}${esc(c.mun)}/${esc(c.uf)}</span>`;
+  const courseLink = (c) => `<a class="nm" href="#/curso/${esc(c.id)}">${esc(c.sigla || c.nome)}</a><span class="sub">${c.sigla ? `<span class="ies-nm">${esc(c.nome)} · </span>` : ''}${esc(c.mun)}/${esc(c.uf)}</span>`;
   const brasilPct = () => DATA.nac.oficial.brasil.pct;
 
   function hbars(rows, opt = {}) {
@@ -361,13 +361,13 @@
   const COURSE_COLS = [
     { k: 'rank', t: '#', n: true, v: (c) => c.rank ?? null, f: (c) => (c.rank ? c.rank + 'º' : '—'), h: 'Posição no Brasil pelo % de concluintes proficientes (oficial)' },
     { k: 'nome', t: 'Curso', v: (c) => norm(c.sigla || c.nome), f: (c) => courseLink(c) },
-    { k: 'categ', t: 'Rede', v: (c) => c.categ, f: (c) => `<span title="${esc(c.categ)} · ${esc(c.org)}">${esc(CATEG_CURTA[c.categ])}</span>` },
-    { k: 'part', t: 'Concluintes', n: true, v: (c) => (c.of ? c.of.part ?? c.of.ins : null), f: (c) => (c.of ? (c.of.part != null ? n0(c.of.part) : `<span title="inscritos; participantes não divulgados (SC)">${n0(c.of.ins)}*</span>`) : '—'), h: 'Concluintes participantes (oficial)' },
-    { k: 'pct', t: 'Proficientes', n: true, v: (c) => c.pctOf, f: (c) => (c.pctOf != null ? `<span class="bar-cell"><span class="minibar"><b style="width:${c.pctOf}%"></b><i style="left:${brasilPct()}%"></i></span>${pct(c.pctOf)}</span>` : '—'), h: '% de concluintes com nota ≥ 60 (oficial)' },
-    { k: 'conc', t: 'Conceito', n: true, v: (c) => (c.conc && c.conc !== 'SC' ? +c.conc : null), f: (c) => ccBadge(c.conc) },
-    { k: 'nota', t: 'Nota média', n: true, v: (c) => c.notaC, f: (c) => e1(c.notaC, c.est), h: 'Nota média dos concluintes, calculada dos microdados (≈: estimativa, nos cursos em que o Inep não permite separar concluintes de quartanistas)' },
-    { k: 'quart', t: 'Quartanistas', n: true, v: (c) => c.ins_quart, f: (c) => n0(c.ins_quart), h: 'Inscritos quartanistas (4º ano)' },
-    { k: 'qnota', t: 'Nota média 4º ano', n: true, v: (c) => c.notaQ, f: (c) => e1(c.notaQ, c.est), h: 'Nota média dos quartanistas, calculada dos microdados (≈: estimativa)' },
+    { hm: true, k: 'categ', t: 'Rede', v: (c) => c.categ, f: (c) => `<span title="${esc(c.categ)} · ${esc(c.org)}">${esc(CATEG_CURTA[c.categ])}</span>` },
+    { hm: true, k: 'part', t: 'Concluintes', n: true, v: (c) => (c.of ? c.of.part ?? c.of.ins : null), f: (c) => (c.of ? (c.of.part != null ? n0(c.of.part) : `<span title="inscritos; participantes não divulgados (SC)">${n0(c.of.ins)}*</span>`) : '—'), h: 'Concluintes participantes (oficial)' },
+    { k: 'pct', t: 'Proficientes', ts: '% prof.', n: true, v: (c) => c.pctOf, f: (c) => (c.pctOf != null ? `<span class="bar-cell"><span class="minibar"><b style="width:${c.pctOf}%"></b><i style="left:${brasilPct()}%"></i></span>${pct(c.pctOf)}</span>` : '—'), h: '% de concluintes com nota ≥ 60 (oficial)' },
+    { k: 'conc', t: 'Conceito', ts: 'Conc.', n: true, v: (c) => (c.conc && c.conc !== 'SC' ? +c.conc : null), f: (c) => ccBadge(c.conc) },
+    { k: 'nota', t: 'Nota média', ts: 'Nota', n: true, v: (c) => c.notaC, f: (c) => e1(c.notaC, c.est), h: 'Nota média dos concluintes, calculada dos microdados (≈: estimativa, nos cursos em que o Inep não permite separar concluintes de quartanistas)' },
+    { hm: true, k: 'quart', t: 'Quartanistas', n: true, v: (c) => c.ins_quart, f: (c) => n0(c.ins_quart), h: 'Inscritos quartanistas (4º ano)' },
+    { hm: true, k: 'qnota', t: 'Nota média 4º ano', n: true, v: (c) => c.notaQ, f: (c) => e1(c.notaQ, c.est), h: 'Nota média dos quartanistas, calculada dos microdados (≈: estimativa)' },
   ];
 
   function filterCursos(p) {
@@ -407,6 +407,9 @@
       <div class="card">
         <div class="filters">
           <div class="f grow">Faculdade, sigla ou cidade<input type="search" id="f-q" placeholder="Ex.: federal, Santa Casa, Campinas"></div>
+          <button class="btn f-more" id="f-more" type="button" aria-expanded="false" aria-controls="f-adv">Mais filtros</button>
+        </div>
+        <div class="adv" id="f-adv"><div class="filters">
           <div class="f">Região ou estado<select id="f-loc"><option value="">Todo o Brasil</option>${REGIOES.map((r) => `<option value="r:${r}">${r}</option>`).join('')}${Object.keys(UF_NOME).sort((a, b) => UF_NOME[a].localeCompare(UF_NOME[b])).map((u) => `<option value="u:${u}">${UF_NOME[u]} (${u})</option>`).join('')}</select></div>
           <div class="f">Rede<select id="f-cat"><option value="">Todas</option><option>Pública</option><option>Privada</option>${CATEGS.map((c) => `<option>${esc(c)}</option>`).join('')}</select></div>
           <div class="f">Organização<select id="f-org"><option value="">Todas</option>${ORGS.map((o) => `<option>${o}</option>`).join('')}</select></div>
@@ -417,13 +420,13 @@
           <div class="f">Nota média dos concluintes<span class="range"><input type="number" id="f-nmin" min="0" max="100" step="0.5" placeholder="mín."> a <input type="number" id="f-nmax" min="0" max="100" step="0.5" placeholder="máx."></span></div>
           <label class="f" style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="f-todos"> Incluir cursos só com quartanistas</label>
           <button class="btn" id="f-clear" type="button">Limpar filtros</button>
-        </div>
+        </div></div>
         <div id="f-extra"></div>
       </div>
       <div class="tiles" id="sum"></div>
       <div class="card-head"><div class="count-line" id="cnt"></div><div style="display:flex;gap:8px"><button class="btn" id="csv" type="button">Baixar CSV</button><a class="btn" id="cmp" href="#/comparar">Comparar selecionados (0)</a></div></div>
       <div id="tbl"></div>
-      <p class="small muted" style="margin-top:10px">† Nota média dos estudantes com conclusão prevista até o 1º semestre de 2027. Neste curso, esse grupo não coincide exatamente com os concluintes oficiais (veja a <a href="#/metodologia">metodologia</a>). * Curso sem conceito: o Inep divulga só os inscritos.</p>`;
+      <p class="small muted" style="margin-top:10px">Proficientes, conceito e posição: oficiais (Inep). Notas médias: calculadas dos microdados; <span class="est">≈</span> = estimativa, nos ${n0(DATA.cursos.filter((c) => c.est).length)} cursos em que o Inep não informa quais notas são de concluintes e quais de quartanistas (veja a <a href="#/metodologia">metodologia</a>). * Curso sem conceito: o Inep divulga só os inscritos.<span class="hm-note"> No celular, algumas colunas ficam ocultas: gire a tela ou baixe o CSV para ver todas.</span></p>`;
     // estado dos controles
     $('#f-q').value = p.get('q') || '';
     $('#f-loc').value = p.get('uf') ? 'u:' + p.get('uf') : p.get('reg') ? 'r:' + p.get('reg') : '';
@@ -433,6 +436,13 @@
     $$('#f-c .chip').forEach((b) => b.setAttribute('aria-pressed', cs.includes(b.dataset.c)));
     ['pmin', 'pmax', 'nmin', 'nmax'].forEach((k) => { $('#f-' + k).value = p.get(k) || ''; });
     $('#f-todos').checked = p.get('todos') === '1';
+    { // celular: filtros avançados recolhidos, com o nº de filtros ativos no botão
+      const nAtivos = ['uf', 'reg', 'cat', 'org', 'c', 'pmin', 'pmax', 'nmin', 'nmax', 'todos'].filter((k) => p.get(k)).length;
+      const btn = $('#f-more'), adv = $('#f-adv');
+      const setOpen = (o) => { adv.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Menos filtros' : `Mais filtros${nAtivos ? ` (${nAtivos})` : ''}`; };
+      setOpen(sessionStorage.getItem('filtrosAbertos') === '1');
+      btn.addEventListener('click', () => { const o = !adv.classList.contains('open'); sessionStorage.setItem('filtrosAbertos', o ? '1' : '0'); setOpen(o); });
+    }
     const extra = [];
     if (p.get('mun')) { const m = DATA.muns.get(p.get('mun')); if (m) extra.push(`Cidade: <b>${esc(m.mun)}/${m.uf}</b>`); }
     if (p.get('ies')) { const i = DATA.ies.get(p.get('ies')); if (i) extra.push(`Instituição: <b>${esc(i.sigla || i.nome)}</b>`); }
@@ -459,8 +469,9 @@
         <div class="tile"><div class="v">${n0(sum(list.map((c) => c.ins_quart)))}</div><div class="l">quartanistas inscritos nesses cursos</div></div>`;
       $('#cnt').textContent = list.length === DATA.cursos.filter((c) => p.get('todos') === '1' || c.of).length ? `Mostrando todos os ${n0(list.length)} cursos` : `${n0(list.length)} curso${list.length === 1 ? '' : 's'} encontrado${list.length === 1 ? '' : 's'}`;
       const rows = list.slice(0, shown);
-      $('#tbl').innerHTML = `<div class="tbl-wrap"><table class="t"><thead><tr><th scope="col"><span class="sr">Comparar</span></th>${COURSE_COLS.map((c) => `<th scope="col"${c.n ? ' class="n"' : ''} aria-sort="${c.k === sk ? (dir === 1 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${c.k}" title="${esc(c.h || 'Ordenar por ' + c.t)}">${esc(c.t)} <span class="arr">${c.k === sk ? (dir === 1 ? '▲' : '▼') : '↕'}</span></button></th>`).join('')}</tr></thead>
-        <tbody>${rows.map((c) => `<tr class="clk" data-id="${c.id}"><td><input type="checkbox" data-cmp="${c.id}" aria-label="Selecionar ${esc(c.sigla || c.nome)} ${esc(c.mun)} para comparar"${selected.has(c.id) ? ' checked' : ''}></td>${COURSE_COLS.map((col) => `<td${col.n ? ' class="n"' : ''}>${col.f(c)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${COURSE_COLS.length + 1}" class="muted">Nenhum curso com esses filtros.</td></tr>`}</tbody></table></div>
+      const cls = (c) => (c.n || c.hm ? ` class="${[c.n ? 'n' : '', c.hm ? 'hm' : ''].join(' ').trim()}"` : '');
+      $('#tbl').innerHTML = `<div class="tbl-wrap"><table class="t"><thead><tr><th scope="col"><span class="sr">Comparar</span></th>${COURSE_COLS.map((c) => `<th scope="col"${cls(c)} aria-sort="${c.k === sk ? (dir === 1 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${c.k}" title="${esc(c.h || 'Ordenar por ' + c.t)}">${c.ts ? `<span class="tl">${esc(c.t)}</span><span class="ts">${esc(c.ts)}</span>` : esc(c.t)} <span class="arr">${c.k === sk ? (dir === 1 ? '▲' : '▼') : '↕'}</span></button></th>`).join('')}</tr></thead>
+        <tbody>${rows.map((c) => `<tr class="clk" data-id="${c.id}"><td><input type="checkbox" data-cmp="${c.id}" aria-label="Selecionar ${esc(c.sigla || c.nome)} ${esc(c.mun)} para comparar"${selected.has(c.id) ? ' checked' : ''}></td>${COURSE_COLS.map((col) => `<td${cls(col)}>${col.f(c)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${COURSE_COLS.length + 1}" class="muted">Nenhum curso com esses filtros.</td></tr>`}</tbody></table></div>
         ${list.length > shown ? `<div class="more"><button class="btn" id="more" type="button">Mostrar mais ${Math.min(100, list.length - shown)} (de ${n0(list.length - shown)} restantes)</button></div>` : ''}`;
       if ($('#more')) $('#more').addEventListener('click', () => { shown += 100; window.__keepScroll = true; render(); });
       $$('#tbl [data-sort]').forEach((b) => b.addEventListener('click', () => {
@@ -1098,6 +1109,24 @@
       try { localStorage.setItem('tema', next); } catch (e) { /* ok */ }
     });
   }
+
+  // menu: fica na mesma linha da marca e da busca se couber inteiro; senão, vai para uma linha própria (rolável)
+  function layoutNav() {
+    const top = $('.top-in'), nav = $('.nav');
+    if (!top || !nav) return;
+    top.classList.remove('nav-2l', 'nav-fits');
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      top.classList.add('nav-2l');
+      if (nav.scrollWidth <= nav.clientWidth + 1) top.classList.add('nav-fits');
+    }
+    const cur = $('.nav a[aria-current="page"]');
+    if (cur && !top.classList.contains('nav-fits')) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2);
+  }
+  layoutNav();
+  let navRaf = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(navRaf); navRaf = requestAnimationFrame(layoutNav); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutNav);
+  window.addEventListener('hashchange', () => setTimeout(layoutNav, 0));
 
   initTheme();
   load().then(() => {
