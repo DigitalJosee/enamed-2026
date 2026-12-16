@@ -1,0 +1,15 @@
+import pandas as pd, sys
+B='C:/Users/josep/Desktop/microdados_enamed_2026/DADOS/'
+def rd(p,**k): return pd.read_csv(B+p,sep=';',encoding='utf-8-sig',dtype=str,keep_default_na=False,**k)
+a1=rd('Enade/MICRODADOS_ENADE_2026_ARQ1.txt')
+print(a1.TP_INSCRICAO.value_counts())
+print('cursos',a1.CO_CURSO.nunique(),'ies',a1.CO_IES.nunique())
+a3=rd('Enade/MICRODADOS_ENADE_2026_ARQ3.txt')
+print(a3.TP_PRES.value_counts())
+print(pd.crosstab(a3.NU_ANO_CURSO,a3.IN_SEMESTRE_CURSO))
+print(pd.crosstab(a3.NU_ANO_CURSO,a3.TP_PRES))
+print(a3.IN_REAPLICACAO.value_counts(), a3.CO_CADERNO.value_counts(), a3.IN_USO_ENARE.value_counts())
+print(a3[['NT_GER','PROFICIENCIA']].head(20))
+print(a3.NT_GER.str.contains(',').sum(), a3.NT_GER.str.contains(r'\.').sum())
+d1=rd('Público Geral/MICRODADOS_DEMAIS_PART_2026_ARQ1.txt')
+print(d1.TP_INSCRICAO.value_counts(), d1.TP_PRES.value_counts())

@@ -1,0 +1,7 @@
+# microdados brutos do Inep (baixe em https://download.inep.gov.br/microdados/microdados_enamed_2026.zip)
+DADOS/
+1. LEIA-ME/
+# configuração local do Claude Code
+.claude/
+__pycache__/
+*.pyc

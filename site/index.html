@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENAMED 2026 — resultados e microdados por curso de medicina</title>
+<meta name="description" content="Infográfico interativo com os resultados oficiais e os microdados do ENAMED 2026 (INEP): busque por faculdade, cidade, estado, conceito e nota.">
+<meta name="theme-color" content="#1b64be">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b64be'/%3E%3Cpath d='M8 17h4l2-6 4 12 2-6h4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css?v=2026121605">
+<script>
+  (function(){ try { var t = localStorage.getItem('tema'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="Página inicial">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M8 17h4l2-6 4 12 2-6h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ENAMED <b>2026</b></span>
+    </a>
+    <nav aria-label="Principal" class="nav">
+      <a href="#/cursos" data-nav="cursos">Cursos</a>
+      <a href="#/instituicoes" data-nav="instituicoes">Instituições</a>
+      <a href="#/locais" data-nav="locais">Estados e cidades</a>
+      <a href="#/comparar" data-nav="comparar">Comparar</a>
+      <a href="#/nacional" data-nav="nacional">Nacional</a>
+      <a href="#/perfil" data-nav="perfil">Perfil</a>
+      <a href="#/prova" data-nav="prova">Prova</a>
+      <a href="#/nota" data-nav="nota">Minha nota</a>
+      <a href="#/metodologia" data-nav="metodologia">Metodologia</a>
+    </nav>
+    <div class="top-tools">
+      <div class="gsearch" role="search">
+        <label for="gq" class="sr">Buscar curso, faculdade ou cidade</label>
+        <input id="gq" type="search" autocomplete="off" placeholder="Buscar faculdade, sigla ou cidade" aria-autocomplete="list" aria-controls="gq-list" aria-expanded="false" role="combobox">
+        <ul id="gq-list" class="ac-list" role="listbox" hidden></ul>
+      </div>
+      <button id="theme" class="icon-btn" type="button" aria-label="Alternar tema claro/escuro" title="Tema">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="loading">Carregando os dados do ENAMED 2026…</div>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<footer class="foot">
+  <div class="foot-in">
+    <p>Fontes oficiais: <a href="https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enamed" rel="noopener">Microdados do Enamed 2026</a> e <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enamed/resultados/2026" rel="noopener">planilha Conceito Enamed 2026</a> (Inep, 16/12/2026); nomes de IES de cursos só com quartanistas: Censo da Educação Superior 2024 (Inep).</p>
+    <p>Site independente, sem vínculo com o Inep ou o MEC. Nenhum dado identifica estudantes. <a href="#/metodologia">Como os números foram calculados</a>.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=2026121605"></script>
+</body>
+</html>
